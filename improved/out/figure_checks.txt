@@ -1,0 +1,38 @@
+A. Binned points of Figures 4.1 and 4.3 (tasks with 100 or more records). Largest gap over the 20 points
+  4.1 speedup  Claude.ai median times, zero medians left out    951 tasks     0.3 percent
+  4.1 speedup  Claude.ai median times, zero medians take means  951 tasks     0.3 percent
+  4.1 speedup  Claude.ai mean times                             951 tasks    34.2 percent
+  4.1 success by schooling    Claude.ai 951 tasks   0.25 percentage points
+  4.3 success by hours alone  Claude.ai 951 tasks   0.06 percentage points
+  4.1 speedup  API       median times, zero medians left out    668 tasks     0.5 percent
+  4.1 speedup  API       median times, zero medians take means  727 tasks    40.7 percent
+  4.1 speedup  API       mean times                             727 tasks    54.5 percent
+  4.1 success by schooling    API       727 tasks   0.34 percentage points
+  4.3 success by hours alone  API       727 tasks   0.21 percentage points
+B. Figure 4.4, Claude.ai, tasks with 15 or more records
+  occupations plotted 974; in the O*NET 20.1 file 974; in the stand-in (O*NET 29.3) 923
+  task coverage, O*NET 20.1, exact text: largest gap over all occupations 0.0001 points
+  effective coverage, mean over occupations: report 13.26, stand-in shares 13.28 percent (the report also uses task frequency; this does not)
+    task coverage  0 to  10: report   1.5 (430 occupations), stand-in   1.5 (411)
+    task coverage 10 to  20: report   8.8 (175 occupations), stand-in   9.4 (167)
+    task coverage 20 to  40: report  19.9 (211 occupations), stand-in  20.2 (200)
+    task coverage 40 to  60: report  33.3 (92 occupations), stand-in  34.3 (90)
+    task coverage 60 to 100: report  52.9 (66 occupations), stand-in  53.0 (55)
+    Radiologists                       report  34.6   stand-in  46.4
+    Data Entry Keyers                  report  54.3   stand-in  46.3
+    Medical Transcriptionists          report  50.8   stand-in  52.8
+    Microbiologists                    report  23.0   stand-in  27.4
+    Clergy                             report  53.1   stand-in  54.2
+    Software Developers, Applications  report  54.8   stand-in  52.4
+    Database Architects                report  61.1   stand-in  58.2
+    Psychology Teachers                report  69.4   stand-in  68.3
+C. Figure 4.6: ours over the plotted value
+  4.6 not adjusted      Claude.ai 0.5: 1.011/0.921=1.10  0.75: 1.566/1.426=1.10  1: 1.971/1.791=1.10  1.25: 2.261/2.048=1.10  1.5: 2.473/2.234=1.11  2: 2.757/2.481=1.11
+  4.6 not adjusted      API       0.5: 0.902/0.738=1.22  0.75: 1.633/1.310=1.25  1: 2.311/1.836=1.26  1.25: 2.856/2.258=1.27  1.5: 3.278/2.584=1.27  2: 3.859/3.034=1.27
+  4.6 success adjusted  Claude.ai 0.5: 0.814/0.759=1.07  0.75: 1.102/1.032=1.07  1: 1.288/1.209=1.07  1.25: 1.414/1.327=1.07  1.5: 1.504/1.411=1.07  2: 1.623/1.522=1.07
+  4.6 success adjusted  API       0.5: 0.671/0.567=1.18  0.75: 0.948/0.802=1.18  1: 1.149/0.972=1.18  1.25: 1.296/1.097=1.18  1.5: 1.406/1.190=1.18  2: 1.557/1.319=1.18
+D. What the ratio of part C would look like, by elasticity, if used tasks had 10 percent too much time (the rest of the occupation takes it)
+  not adjusted      Claude.ai 0.5: 1.15  0.75: 1.13  1: 1.11  1.25: 1.10  1.5: 1.09  2: 1.09
+  success adjusted  Claude.ai 0.5: 1.14  0.75: 1.12  1: 1.11  1.25: 1.10  1.5: 1.10  2: 1.09
+  not adjusted      API       0.5: 1.14  0.75: 1.13  1: 1.11  1.25: 1.10  1.5: 1.09  2: 1.08
+  success adjusted  API       0.5: 1.13  0.75: 1.12  1: 1.11  1.25: 1.11  1.5: 1.10  2: 1.10

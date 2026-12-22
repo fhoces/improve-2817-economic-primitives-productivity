@@ -1,0 +1,54 @@
+29.3 occs 923 6-digit 798 six-digit not in OEWS ['13-1021', '13-1022', '13-1023', '13-2022', '13-2023', '21-1011', '21-1014', '25-2055', '25-2056', '25-9042', '25-9043', '29-2011', '29-2012', '31-1121', '31-1122', '39-7011', '39-7012', '45-3031', '47-4091', '47-4099', '51-2022', '51-2023', '51-2092', '53-1042', '53-1043', '53-1044']
+OEWS detailed 831 without tasks 59 ['11-9039', '13-1020', '13-2020', '17-3019', '19-1099', '21-1018', '21-1019', '21-1029', '21-1099', '21-2099', '23-2099', '25-1069', '25-1199', '25-2052', '25-3099', '25-9045', '25-9099', '27-1019', '27-1029', '27-2099', '27-3099', '27-4099', '29-1029', '29-1249', '29-2010', '31-1120', '33-1099', '35-2019', '35-9099', '37-2019', '37-3019', '39-3019', '39-3099', '39-7010', '39-9099', '41-9099', '43-2099', '43-3099', '43-4199', '43-9199', '45-2099', '45-4029', '47-3019', '47-4090', '47-5049', '47-5099', '49-9069', '51-2028', '51-2090', '51-3099', '51-4199', '51-6099', '51-7099', '51-9199', '53-1047', '53-3099', '53-4099', '53-6099', '53-7199']
+TOT_EMP    0
+A_MEAN     5
+dtype: int64     OCC_CODE                                                           OCC_TITLE TOT_EMP H_MEAN A_MEAN
+465  27-2011                                                              Actors   38800   44.4      *
+472  27-2031                                                             Dancers    9060   30.3      *
+476  27-2042                                               Musicians and Singers   38350  55.13      *
+478  27-2091                                          Disc Jockeys, Except Radio    8170  33.25      *
+479  27-2099  Entertainers and Performers, Sports and Related Workers, All Other   15040  29.74      *
+aei_raw_claude_ai_2025-11-13_to_2025-11-20.csv tasks 3168 >=200 578 in 20.1 text 578
+               tasks  share_of_records
+rule                                  
+1 text           481          0.814497
+2 punctuation     30          0.055648
+3 task_id         21          0.031354
+4 crosswalk       17          0.071637
+5 not linked      29          0.026865
+links per task {'mean': 1.5846994535519126, 'max': 34.0}
+task
+edit or rewrite existing copy as necessary, and submit copy for approval by supervisor.                                                                                           4741.0
+write, design, or edit web page content, or direct others producing content.                                                                                                      2821.0
+discuss the treatment of problems with clients.                                                                                                                                   1600.0
+help programmers and systems analysts test and debug new programs.                                                                                                                1498.0
+write reviews of literary, musical, or other artwork, based on knowledge, judgment, or experience.                                                                                1326.0
+analyze information to determine, recommend, and plan computer specifications and layouts, and peripheral equipment modifications.                                                1188.0
+respond to program error messages by finding and correcting problems or terminating the program.                                                                                   791.0
+direct software programming and development of documentation.                                                                                                                      710.0
+provide customers with information about the uses, effects, or interactions of drugs.                                                                                              533.0
+analyze target companies or investment opportunities to inform investment decisions.                                                                                               523.0
+write, present, and publish reports that record site history, methodology, and artifact analysis results, along with recommendations for conserving and interpreting findings.     493.0
+prepare legal documents, including briefs, pleadings, appeals, wills, contracts, and real estate closing statements.                                                               465.0
+aei_raw_1p_api_2025-11-13_to_2025-11-20.csv tasks 2251 >=200 435 in 20.1 text 435
+               tasks  share_of_records
+rule                                  
+1 text           362          0.812909
+2 punctuation     16          0.021996
+3 task_id         17          0.061846
+4 crosswalk       17          0.083999
+5 not linked      23          0.019250
+links per task {'mean': 1.1796116504854368, 'max': 29.0}
+task
+help programmers and systems analysts test and debug new programs.                                                                                                                2208.0
+write, design, or edit web page content, or direct others producing content.                                                                                                      2088.0
+record information such as computer operating time, problems that occurred, and actions taken.                                                                                     979.0
+analyze market conditions to determine optimum times to execute securities transactions.                                                                                           967.0
+respond to program error messages by finding and correcting problems or terminating the program.                                                                                   841.0
+analyze target companies or investment opportunities to inform investment decisions.                                                                                               686.0
+discuss the treatment of problems with clients.                                                                                                                                    640.0
+retrieve, separate and sort program output as needed, and send data to specified users.                                                                                            605.0
+write, present, and publish reports that record site history, methodology, and artifact analysis results, along with recommendations for conserving and interpreting findings.     559.0
+design information storage and retrieval systems and develop procedures for collecting, organizing, interpreting, and classifying information.                                     532.0
+direct software programming and development of documentation.                                                                                                                      531.0
+collect and analyze security data to determine security needs, security program goals, or program accomplishments.                                                                 505.0

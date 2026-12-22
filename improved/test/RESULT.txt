@@ -1,0 +1,10 @@
+passed	linking rules 1 to 5
+passed	wage bill shares sum to one, equal split
+passed	Hulten sum with the 200-record cut
+passed	success halves the only gain
+passed	zero median takes the mean
+passed	zero median, no gain
+passed	CES at 0.5 and 1.5
+passed	CES tends to Hulten at 1
+passed	a task with no success record counts as 0
+passed	log fit leaves out a zero median

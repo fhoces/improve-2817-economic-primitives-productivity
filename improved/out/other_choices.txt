@@ -1,0 +1,10 @@
+Percentage points a year, before / after the success adjustment
+default                                                    Claude.ai 1.971 / 1.288   API 2.311 / 1.149
+threshold 0.02 percent of the platform's exact total       Claude.ai 1.971 / 1.288   API 2.351 / 1.162
+two usage tasks on one row: the larger gain                Claude.ai 1.972 / 1.290   API 2.314 / 1.150
+O*NET codes on one OEWS code: the first takes all          Claude.ai 2.056 / 1.347   API 2.429 / 1.222
+wage bill of occupations with a task list only             Claude.ai 1.996 / 1.304   API 2.340 / 1.163
+five performer occupations left out                        Claude.ai 1.972 / 1.288   API 2.312 / 1.148
+ten years compounded                                       Claude.ai 1.991 / 1.296   API 2.338 / 1.155
+Success as yes over yes plus no: the two answers add up to all records of a task, so nothing changes. Largest gap: 0 records
+O*NET occupations with no wage bill in OEWS (weight zero): 45-3031.00

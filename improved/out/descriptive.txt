@@ -1,0 +1,28 @@
+== Claude.ai
+top ten tasks 24.25%  success 66.91%  alone 3.092 h  with AI 15.35 min
+tasks with 100+ 951 missing {'success': 1, 'n_yes': 1, 'n_no': 18}
+speedup from mean   unweighted           at 12y  12.21  at 16y  15.67
+speedup from mean   weighted by records  at 12y  11.61  at 16y  14.26
+speedup from mean   fit in logs (951 tasks)  at 12y  11.01  at 16y  15.18
+success 50% at mean   unweighted            18.93 h
+success 50% at mean   weighted by records   23.91 h
+speedup from median unweighted           at 12y  10.05  at 16y  12.59
+speedup from median weighted by records  at 12y   9.36  at 16y  10.79
+speedup from median fit in logs (951 tasks)  at 12y   8.90  at 16y  12.19
+success 50% at median unweighted            14.07 h
+success 50% at median weighted by records   18.65 h
+success at 12y 67.8%  16y 66.2%; under 12 years, mean 69.1%
+== API
+top ten tasks 32.14%  success 49.36%  alone 1.729 h  with AI 4.70 min
+tasks with 100+ 727 missing {'success': 1, 'n_yes': 1, 'n_no': 5}
+speedup from mean   unweighted           at 12y  21.70  at 16y  31.31
+speedup from mean   weighted by records  at 12y  22.34  at 16y  28.89
+speedup from mean   fit in logs (727 tasks)  at 12y  18.13  at 16y  30.77
+success 50% at mean   unweighted             3.48 h
+success 50% at mean   weighted by records    0.86 h
+speedup from median unweighted           at 12y    nan  at 16y    nan
+speedup from median weighted by records  at 12y    nan  at 16y    nan
+speedup from median fit in logs (668 tasks)  at 12y  14.88  at 16y  27.93
+success 50% at median unweighted             2.12 h
+success 50% at median weighted by records    0.34 h
+success at 12y 57.5%  16y 52.6%; under 12 years, mean 60.4%
