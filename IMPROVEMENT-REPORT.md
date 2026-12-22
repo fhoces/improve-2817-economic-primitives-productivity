@@ -7,9 +7,9 @@
 | Version used | The report of 15 January 2026, https://www.anthropic.com/research/anthropic-economic-index-january-2026-report. Pages below are those of its PDF edition |
 | Census score before | 4 of 7: aggregated data files published, no code that makes the report's results |
 | Census score after | 5 of 7: the chain runs to the main result and misses it; marks "our code", "stand-in data" |
-| Date | 21 December 2026, second check 22 December 2026 |
+| Date | 21 December 2026, second check the same night |
 | Done by | Claude Opus 5.6 (searches, plan, code, checks and report), under the census project's improvement protocol. The second check was done by another run of the same model |
-| Cost | 5.63 dollars at API list prices: 2.52 for the searches, plan, code and checks of 21 December and 3.11 for the second check of 22 December |
+| Cost | 5.63 dollars at API list prices: 2.52 for the searches, plan, code and checks of 21 December and 3.11 for the second check the same night |
 
 ## 1. Summary
 The authors published per-task summaries of the conversations behind the report, but no code, and not the share of
@@ -50,7 +50,7 @@ rates per task (huggingface.co/datasets/Anthropic/EconomicIndex, folder release_
   plots in Figures 4.1, 4.3, 4.4 and 4.6.
 
 ## 4. How it was checked
-The agent that wrote the code ran the checks on 21 December 2026. On 22 December a second run repeated them in a separate
+The agent that wrote the code ran the checks on 21 December 2026. Later that night a second run repeated them in a separate
 copy, with the same outputs, and added the comparison with the figures. The pairs of numbers are in `out/checks.txt`.
 
 - **Main result: failed.** Rule: both numbers within 4 percent of the printed ones, or equal after rounding.

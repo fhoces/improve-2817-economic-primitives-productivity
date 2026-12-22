@@ -1,4 +1,4 @@
-CHECKS OF THE REBUILT CHAIN AGAINST THE REPORT, 2026-12-21, second check 2026-12-22
+CHECKS OF THE REBUILT CHAIN AGAINST THE REPORT, 2026-12-21, second check 2026-12-21
 Pages are PDF pages of the report's PDF edition (55 pages). Ours: out/descriptive.txt, out/results.csv, out/second.txt,
 out/figure_checks.txt, out/other_choices.txt. Figure points: read from the vector drawings of the PDF, out/figure_points.csv.
 
@@ -12,7 +12,7 @@ A. Reading of the published files (none uses the productivity number)
 6  success by schooling, Claude.ai        16 years 66.2 vs 66 (p. 39)                                             passed
                                           under 12 years 69.1 vs 70                                               failed, by 0.4 of a point beyond rounding
 7  time at which success falls to half    API 3.48 vs 3.5 hours; Claude.ai 18.9 vs "about 19" hours (p. 42)      passed
-                                          (corrected 2026-12-22: the first version left out a task with no "yes" record and gave 18.2)
+                                          (corrected 2026-12-21: the first version left out a task with no "yes" record and gave 18.2)
 7a all points of Figure 4.1, speedup      Claude.ai 20 of 20 within 0.3 percent, from median times                passed
                                           API 20 of 20 within 0.5 percent when tasks with a zero median are left out  passed
                                           API with this chain's default for those tasks: up to 41 percent off     failed
