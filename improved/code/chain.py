@@ -53,8 +53,16 @@ def rows_gain(gain, links, n_rows):
     return out
 
 
-def aggregate(shares, g, occ_w, sigma=1.0, years=10):
-    """Percentage points a year. sigma = 1 is Hulten on tasks; otherwise a CES index inside each occupation first."""
+def per_year(total, annual="compound", years=10):
+    """Yearly rate in percent from the gain over all the years (a fraction). 'compound': the constant yearly growth that adds up to the
+    gain, (1 + total)^(1/years) - 1. 'divide': total / years, the default of this code until 23 December 2026."""
+    if annual not in ("compound", "divide"):
+        raise ValueError(annual)
+    return 100 * ((1 + total) ** (1 / years) - 1 if annual == "compound" else total / years)
+
+
+def aggregate(shares, g, occ_w, sigma=1.0, annual="compound"):
+    """Percentage points a year, and the ten-year gain by occupation. sigma = 1 is Hulten on tasks; otherwise a CES index inside each occupation first."""
     share = shares.time_share / shares.groupby("onetsoc_code").time_share.transform("sum")
     if abs(sigma - 1) < 1e-9:
         occ = (share * g).groupby(shares.onetsoc_code).sum()
@@ -62,10 +70,10 @@ def aggregate(shares, g, occ_w, sigma=1.0, years=10):
         rho = (sigma - 1) / sigma
         occ = np.log((share * np.exp(rho * g)).groupby(shares.onetsoc_code).sum()) / rho
     contrib = occ * occ_w.reindex(occ.index).fillna(0)
-    return 100 * contrib.sum() / years, contrib
+    return per_year(contrib.sum(), annual), contrib
 
 
-def run(t, shares, statements, matches, oews, min_records=200, stat="median", zero="mean", rules=4, success=False, sigma=1.0, time_weights=True):
+def run(t, shares, statements, matches, oews, min_records=200, stat="median", zero="mean", rules=4, success=False, sigma=1.0, time_weights=True, annual="compound"):
     k = t[t.records >= min_records]
     gain = task_gain(k, stat, zero)
     if success:
@@ -75,4 +83,4 @@ def run(t, shares, statements, matches, oews, min_records=200, stat="median", ze
     if not time_weights:
         shares = shares.assign(time_share=1.0)
     g = rows_gain(pd.DataFrame({"gain": gain, "records": k.records}), links, len(shares))
-    return aggregate(shares, g, occupation_weights(shares.onetsoc_code, wage_bill(oews)), sigma)
+    return aggregate(shares, g, occupation_weights(shares.onetsoc_code, wage_bill(oews)), sigma, annual)

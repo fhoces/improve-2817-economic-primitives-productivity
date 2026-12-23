@@ -17,6 +17,7 @@ P = pd.read_csv(O / "figure_points.csv")
 T = {n: task_table(load(R / f)) for n, f in FILES.items()}
 statements = pd.read_csv(R / "onet/onet_task_statements_20_1.csv", dtype=str)
 matches = pd.read_csv(R / "onet/task_matches.csv", dtype=str)
+oews = pd.read_csv(R / "oews/national_M2024_dl.csv", dtype=str)
 shares = pd.read_csv(R / "timeshare/robot_exposure_tasks.csv", usecols=["onetsoc_code", "task_id", "task_statement", "time_share"], dtype={"task_id": str})
 
 
@@ -72,8 +73,16 @@ for adj, figure in ((False, "4.6 not adjusted"), (True, "4.6 success adjusted"))
         ours = res[(res.platform == name) & (res.success_adjusted == adj)].set_index("sigma").pp_per_year
         print(f"  {figure:21s} {name:9s} " + "  ".join(f"{s:g}: {ours[s]:.3f}/{q[s]:.3f}={ours[s] / q[s]:.2f}" for s in q.index))
 
+print("C2. The same ratio under the two annual rules, at an elasticity of 0.5 and of 2, with this code's links and with exact-text links only")
+for lab, rules in (("all four linking rules", 4), ("exact text only", 1)):
+    for adj, figure in ((False, "4.6 not adjusted"), (True, "4.6 success adjusted")):
+        for name, t in T.items():
+            q = P[(P.figure == figure) & (P.platform == name)].set_index("x").y
+            r = {a: [chain.run(t, shares, statements, matches, oews, success=adj, sigma=s, rules=rules, annual=a)[0] / q[s] for s in (.5, 2)] for a in ("compound", "divide")}
+            print(f"  {lab:22s} {figure:21s} {name:9s} " + "   ".join(f"{a}: {x:.2f} to {y:.2f} ({100 * (y / x - 1):+.1f} percent)" for a, (x, y) in r.items()))
+
 print("D. What the ratio of part C would look like, by elasticity, if used tasks had 10 percent too much time (the rest of the occupation takes it)")
-bill = chain.wage_bill(pd.read_csv(R / "oews/national_M2024_dl.csv", dtype=str))
+bill = chain.wage_bill(oews)
 W = chain.occupation_weights(shares.onetsoc_code, bill)
 for name, t in T.items():
     k = t[t.records >= 200]

@@ -38,5 +38,6 @@ for name, f in (("Claude.ai", "aei/aei_raw_claude_ai_2025-11-13_to_2025-11-20.cs
         g = math.log(60 * a / b); s = v["onet_task_task_success_pct"].get(t + "::yes", 0) / 100
         k = key(t); hit = raw.get(" ".join(t.lower().split())) or txt.get(k) or sorted({i for j in ids[k] for i in tid.get(j, [])}) or sorted({i for x in xw[k] for i in txt.get(x, [])})
         for i in hit: num[i] += g * c; numS[i] += g * s * c; den[i] += c
-    f2 = lambda q: 10 * sum(q[i] / den[i] * rows[i][3] / tot[rows[i][0]] * bill.get(soc(rows[i][0]), 0) / n[soc(rows[i][0])] / W for i in den)
+    ten = lambda q: sum(q[i] / den[i] * rows[i][3] / tot[rows[i][0]] * bill.get(soc(rows[i][0]), 0) / n[soc(rows[i][0])] / W for i in den)
+    f2 = lambda q: 100 * (math.exp(math.log(1 + ten(q)) / 10) - 1)        # ten equal yearly steps that multiply up to 1 + the ten-year gain
     print(f"{name}: baseline {f2(num):.4f}, success adjusted {f2(numS):.4f}")

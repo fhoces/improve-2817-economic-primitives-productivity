@@ -1,15 +1,16 @@
 platform                                Claude.ai           API       
 success_adjusted                            False  True   False  True 
 variant                           sigma                               
-default                           1.00      1.971  1.288  2.311  1.149
-                                  0.50      1.011  0.814  0.902  0.671
-                                  0.75      1.566  1.102  1.633  0.948
-                                  1.25      2.261  1.414  2.856  1.296
-                                  1.50      2.473  1.504  3.278  1.406
-                                  2.00      2.757  1.623  3.859  1.557
-times: mean for every task        1.00      2.182  1.429  2.372  1.184
-zero medians: no gain             1.00      1.971  1.288  2.145  1.053
-linking: exact text only          1.00      1.540  1.008  1.776  0.962
-equal time per task (no stand-in) 1.00      1.242  0.808  1.274  0.651
-no threshold (15 or more records) 1.00      6.392  3.714  7.015  3.301
-Share of the Claude.ai gain (percent): {'Software Developers': 22.8, 'Customer Service Representatives': 4.6, 'Retail Salespersons': 3.3, 'Secondary School Teachers, Except Special and Career/Technical Education': 3.1, 'Market Research Analysts and Marketing Specialists': 3.1, 'Marketing Managers': 3.0, 'Lawyers': 2.9, 'Financial Managers': 2.7}
+default                           1.00      1.815  1.219  2.101  1.093
+                                  0.50      0.968  0.786  0.868  0.652
+                                  0.75      1.466  1.051  1.524  0.909
+                                  1.25      2.059  1.331  2.544  1.226
+                                  1.50      2.234  1.411  2.875  1.324
+                                  2.00      2.465  1.515  3.318  1.457
+times: mean for every task        1.00      1.994  1.345  2.151  1.125
+zero medians: no gain             1.00      1.815  1.219  1.963  1.006
+linking: exact text only          1.00      1.442  0.965  1.648  0.923
+equal time per task (no stand-in) 1.00      1.178  0.780  1.206  0.633
+no threshold (15 or more records) 1.00      5.066  3.209  5.459  2.894
+annual rate: divided by ten       1.00      1.971  1.288  2.311  1.149
+Share of the Claude.ai ten-year gain (percent): {'Software Developers': 22.8, 'Customer Service Representatives': 4.6, 'Retail Salespersons': 3.3, 'Secondary School Teachers, Except Special and Career/Technical Education': 3.1, 'Market Research Analysts and Marketing Specialists': 3.1, 'Marketing Managers': 3.0, 'Lawyers': 2.9, 'Financial Managers': 2.7}

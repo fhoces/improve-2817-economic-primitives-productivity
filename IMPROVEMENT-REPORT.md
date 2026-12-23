@@ -7,16 +7,49 @@
 | Version used | The report of 15 January 2026, https://www.anthropic.com/research/anthropic-economic-index-january-2026-report. Pages below are those of its PDF edition |
 | Census score before | 4 of 7: aggregated data files published, no code that makes the report's results |
 | Census score after | 5 of 7: the chain runs to the main result and misses it; marks "our code", "stand-in data" |
-| Date | 21 December 2026, second check the same night |
-| Done by | Claude Opus 5.6 (searches, plan, code, checks and report), under the census project's improvement protocol. The second check was done by another run of the same model |
+| Date | 21 December 2026, second check the same night. Corrected on 23 December 2026: see "Correction" below |
+| Done by | Claude Opus 5.6 (searches, plan, code, checks and report), under the census project's improvement protocol. The second check was done by another run of the same model, and so was the correction |
 | Cost | 5.63 dollars at API list prices: 2.52 for the searches, plan, code and checks of 21 December and 3.11 for the second check the same night |
 
 ## 1. Summary
 The authors published per-task summaries of the conversations behind the report, but no code, and not the share of
 working time each task takes. This work adds code from those files to the main result. In place of the missing time
 shares it uses those of another study, on robots, which the same publisher released eight months later. The chain runs
-and does not match: 1.29 percentage points a year for Claude.ai against the printed 1.2, and 1.15 for API traffic against
-1.0. That is level 5 of 7.
+and matches one of the two main numbers: 1.22 percentage points a year for Claude.ai against the printed 1.2, but 1.09 for
+API traffic against 1.0. Both must match, so this is level 5 of 7.
+
+## Correction (23 December 2026)
+**What was wrong.** The first version turned the ten-year gain into a yearly rate by dividing it by ten. The evidence says
+that the authors compound: the yearly rate is the constant growth that adds up to the gain over ten years. The reason given
+for dividing was also wrong. It was that the earlier note's 1.08 (total factor productivity) is 0.6 times its 1.8 (labor
+productivity). That is true under either rule, so it says nothing about which one was used.
+
+**The evidence.** Neither the report nor the earlier note states the rule, so it is inferred.
+
+- Figure 7 of the earlier note (p. 15 of its PDF edition) prints, for the whole economy, a gain of 0.196 and 1.80 percent a
+  year. Compounding gives 1.80 for a gain between 0.1955 and 0.1959, which rounds to 0.196. Division by ten gives 1.96.
+- This report says that it proceeds "as before" (p. 53, note 7).
+- With every task counted, this report gives "roughly 5" (p. 53, note 6). This code gives 5.07 compounded and 6.39 divided.
+
+**Evidence that points the other way.** With division by ten, the ratio of our numbers to the curves of Figure 4.6 is almost
+the same at every elasticity: after success it changes by less than 1 percent from 0.5 to 2. With compounding it falls by 4
+percent. This was not taken as decisive, because the ratio also depends on inputs that are not the authors'. With exact-text
+links only, it rises by 3 to 7 percent under compounding and by 7 to 11 percent under division (`out/figure_checks.txt`, part C2).
+
+**What changed.** Compounding is now the default. Division by ten stays as a named choice.
+
+| Percentage points a year | Report (p. 48) | Before: divided by ten | Now: compounded |
+|---|---|---|---|
+| Claude.ai, with success | 1.2 | 1.29 | 1.22 |
+| API, with success | 1.0 | 1.15 | 1.09 |
+| Claude.ai, before success | 1.8 | 1.97 | 1.82 |
+| API, before success | 1.8 | 2.31 | 2.10 |
+
+The gap was known when this was corrected, and the correction makes it smaller. It rests on the values the authors print, not
+on the smaller gap. The first version also listed a choice called "ten years compounded". It used another formula, exp(gain / 10) - 1, which gives
+1.98 for the 0.196 of Figure 7. It is now named by its formula. A test fails if the default goes back to division.
+
+**What did not change.** The level stays 5 of 7, because the API number still misses. No other default was changed.
 
 ## 2. What the authors published
 The report, an online appendix with the prompts, a documentation file, and two data files with counts, times and success
@@ -35,8 +68,8 @@ rates per task (huggingface.co/datasets/Anthropic/EconomicIndex, folder release_
 ## 3. What was improved
 - `code/chain.py`, `code/link.py` and `code/usage.py` turn the per-task files into the productivity number. Each task's
   gain is the log of time alone over time with AI. Gains are weighted by the task's share of its occupation's time and
-  the occupation's share of the US wage bill, then divided by ten years (pp. 48 and 53, notes 7 to 9). The success
-  adjustment multiplies each task's gain by its success rate. The version with task substitution (Figure 4.6) is included.
+  the occupation's share of the US wage bill (pp. 48 and 53, notes 7 to 9). The sum is the gain over ten years, and it is
+  turned into a yearly rate by compounding. The success adjustment multiplies each task's gain by its success rate. The version with task substitution (Figure 4.6) is included.
 - Stand-in for the unpublished time shares: the column `time_share` of the task file published on 30 September 2026 with
   "What work can robots do?" (Legate-Yang and Massenkoff; Massenkoff is an author of both). It is not the authors' input. Both are Claude's guesses of the
   weekly hours a typical worker spends on each task. Nobody measured them. They differ in four ways:
@@ -51,19 +84,21 @@ rates per task (huggingface.co/datasets/Anthropic/EconomicIndex, folder release_
 
 ## 4. How it was checked
 The agent that wrote the code ran the checks on 21 December 2026. Later that night a second run repeated them in a separate
-copy, with the same outputs, and added the comparison with the figures. The pairs of numbers are in `out/checks.txt`.
+copy, with the same outputs, and added the comparison with the figures. Everything was run again for the correction of
+23 December. The pairs of numbers are in `out/checks.txt`.
 
-- **Main result: failed.** Rule: both numbers within 4 percent of the printed ones, or equal after rounding.
+- **Main result: failed, one of two numbers matches.** Rule: both numbers within 4 percent of the printed ones, or equal
+  after rounding.
 
 | Percentage points a year | Report (p. 48) | Here | Gap |
 |---|---|---|---|
-| Claude.ai, with success | 1.2 | 1.29 | +7% |
-| API, with success | 1.0 | 1.15 | +15% |
-| Claude.ai, before success | 1.8 | 1.97 | +10% |
-| API, before success | 1.8 | 2.31 | +28% |
+| Claude.ai, with success | 1.2 | 1.22 | +2% |
+| API, with success | 1.0 | 1.09 | +9% |
+| Claude.ai, before success | 1.8 | 1.82 | +1% |
+| API, before success | 1.8 | 2.10 | +17% |
 
-- **Direction: passed.** The success adjustment lowers the gain by 35 percent on Claude.ai (33 from the printed
-  numbers) and by 50 percent on the API (44).
+- **Direction: passed.** The success adjustment lowers the gain by 33 percent on Claude.ai (33 from the printed
+  numbers) and by 48 percent on the API (44).
 - **Reading of the data files: passed.** Top ten tasks 24 and 32 percent, success 67 and 49 percent, time alone 3.1 and
   1.7 hours, time with AI 15.4 minutes on Claude.ai (pp. 5, 25, 26).
 - **Finer descriptive numbers: five of six passed.** Speedups of 9 and 12 (p. 39), success of 66 percent at 16 years of
@@ -74,48 +109,52 @@ copy, with the same outputs, and added the comparison with the figures. The pair
   (Figure 4.1) within 0.3 percent. Mean times miss by up to 34 percent. The 80 success points of Figures 4.1 and 4.3 are
   within 0.4 of a percentage point. The share of tasks covered is exact for all 974 occupations of Figure 4.4. The
   exception is the API speedup panel, explained in section 6.
-- **Task substitution: one of four passed** (pp. 50 and 51): 0.81 against 0.8 for Claude.ai at an elasticity of 0.5,
-  with success. The API is too high there as well.
-- **Code: passed.** Ten tests on made-up tables with known answers, and a second implementation that gives the same
+- **Task substitution: one of four passed** (pp. 50 and 51): 0.79 against 0.8 for Claude.ai at an elasticity of 0.5,
+  with success. At 1.5, before success, Claude.ai is inside the printed range (2.23, range 2.2 to 2.6) and the API is not (2.88).
+- **Every task counted, no threshold: passed.** 5.07 on Claude.ai against "roughly 5" (p. 53, note 6).
+- **Code: passed.** Thirteen tests on made-up tables with known answers, and a second implementation that gives the same
   four numbers.
 
-Where the gap comes from is not settled. The second check looked for an error in this code and found none in the main
-chain. Three facts narrow it down:
+What is left is a gap on the API. Where it comes from is not settled:
 
-- The baseline is already too high before success enters, so the success step is not the main source.
-- The gap is nearly the same proportion at every elasticity of Figure 4.6: 7 percent for Claude.ai and 18 percent for the
-  API after success. So the substitution step is not the source.
+- The API number is already too high before success enters (2.10 against 1.8). So the success step is not the main source.
+- The 38 API tasks with a zero median (section 6) explain part of it. Without their gain the API numbers are 1.96 before
+  success and 1.01 after. The first is still 9 percent too high.
+- On Figure 4.6 the API gap after success falls from 15 percent at an elasticity of 0.5 to 10 percent at 2. Too much time on the tasks
+  that AI does would give a similar fall (part D of `out/figure_checks.txt`). How much each occupation counts could do so too.
 - The stand-in gives the same average share of working time that AI can do as Figure 4.4, 13.3 percent, over all
   occupations. Single occupations differ, for example 46 percent against 35 for radiologists. Figure 4.4 also uses how
   often a task is done, so this is a rough test.
 
-What is left is mainly how much each occupation counts. The authors had to carry an older list of occupations to the 2024
-wage file, and the report does not say how. For the API, the tasks with a zero median (section 6) may be a second part.
-These are possible reasons, not findings. No single alternative tried gives
-both printed numbers.
+These are possible reasons, not findings. The first version said that the gap was nearly the same proportion at every
+elasticity, and concluded that the weight of each occupation was the main source. That rested on division by ten and is
+withdrawn.
 
 ## 5. What it does not do
 - It does not show an error in the report. The time shares are not the authors', and their shares and their weights by
   occupation would be needed to tell where the gap comes from.
 - It does not start from the conversations. They are private, and Claude labelled them.
 - It does not test whether Claude's time and success estimates are right, or whether 1.2 is a good forecast.
-- The 1.8 is not an independent finding of the report. The authors chose their 200-record threshold because it gives
+- The 1.8 is not an independent finding of the report. So our 1.82 on Claude.ai is a check of this code and its stand-in, not of the claim. The authors chose their 200-record threshold because it gives
   1.8 on Claude.ai (p. 52, note 6).
 
 ## 6. Choices the paper does not state
-The full list is in `out/choices.tsv`. All defaults were fixed before the productivity number was computed. The ones
-that move it (Claude.ai, API; default 1.29, 1.15):
+The full list is in `out/choices.tsv`. All defaults were fixed before the productivity number was
+computed, except the annual rate, corrected on 23 December. The ones that move it (Claude.ai, API; default 1.22, 1.09):
 
-- Median times per task, as in the earlier note. Figure 4.1 confirms it. Means give 1.43, 1.18.
+- Annual rate: compounded, inferred from Figure 7 of the earlier note. Division by ten gives 1.29, 1.15.
+
+- Median times per task, as in the earlier note. Figure 4.1 confirms it. Means give 1.35, 1.12.
 - 38 API tasks have a median time with AI of zero, so their speedup is undefined. Here they use their mean times. The
   second check found that the API points of Figure 4.1 match only when such tasks are left out, and note 9 (p. 53) gives
-  no change to tasks without an observed speedup. That would give 1.29, 1.05, which still misses. The report does not say
-  how these tasks enter the sum, so the choice fixed before the result was kept.
+  no change to tasks without an observed speedup. That gives 1.22, 1.01. Both numbers would then match the printed ones.
+  This is not the default and does not count as a match: the choice would now be made knowing the outcome. The report does
+  not say how these tasks enter the sum, so the choice fixed before the result was kept.
 - Tasks are linked across O*NET editions by text, punctuation, task number and the publisher's crosswalk. This links
-  549 of 578 Claude.ai tasks and 412 of 435 API tasks. Exact text only gives 1.01, 0.96.
+  549 of 578 Claude.ai tasks and 412 of 435 API tasks. Exact text only gives 0.97, 0.92.
   The same team used exact text in its March 2026 study on the labor market, to another edition, and replaced it later.
   In the report itself every task is on the older list, so none is lost.
-- Time shares: the stand-in. Equal time for every task of an occupation gives 0.81, 0.65.
+- Time shares: the stand-in. Equal time for every task of an occupation gives 0.78, 0.63.
 - The other choices move the numbers by 0.07 at most (`out/other_choices.txt`).
 
 ## 7. How to get the data

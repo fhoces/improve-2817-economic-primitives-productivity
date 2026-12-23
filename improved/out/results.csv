@@ -1,45 +1,49 @@
 variant,platform,sigma,success_adjusted,pp_per_year
-default,Claude.ai,1.0000,False,1.9711
-default,Claude.ai,1.0000,True,1.2880
-default,API,1.0000,False,2.3113
-default,API,1.0000,True,1.1488
-times: mean for every task,Claude.ai,1.0000,False,2.1824
-times: mean for every task,Claude.ai,1.0000,True,1.4290
-times: mean for every task,API,1.0000,False,2.3718
-times: mean for every task,API,1.0000,True,1.1835
-zero medians: no gain,Claude.ai,1.0000,False,1.9711
-zero medians: no gain,Claude.ai,1.0000,True,1.2880
-zero medians: no gain,API,1.0000,False,2.1453
-zero medians: no gain,API,1.0000,True,1.0527
-linking: exact text only,Claude.ai,1.0000,False,1.5398
-linking: exact text only,Claude.ai,1.0000,True,1.0085
-linking: exact text only,API,1.0000,False,1.7762
-linking: exact text only,API,1.0000,True,0.9624
-equal time per task (no stand-in),Claude.ai,1.0000,False,1.2419
-equal time per task (no stand-in),Claude.ai,1.0000,True,0.8084
-equal time per task (no stand-in),API,1.0000,False,1.2739
-equal time per task (no stand-in),API,1.0000,True,0.6513
-no threshold (15 or more records),Claude.ai,1.0000,False,6.3924
-no threshold (15 or more records),Claude.ai,1.0000,True,3.7138
-no threshold (15 or more records),API,1.0000,False,7.0150
-no threshold (15 or more records),API,1.0000,True,3.3015
-default,Claude.ai,0.5000,False,1.0112
-default,Claude.ai,0.5000,True,0.8140
-default,API,0.5000,False,0.9025
-default,API,0.5000,True,0.6709
-default,Claude.ai,0.7500,False,1.5661
-default,Claude.ai,0.7500,True,1.1020
-default,API,0.7500,False,1.6328
-default,API,0.7500,True,0.9475
-default,Claude.ai,1.2500,False,2.2607
-default,Claude.ai,1.2500,True,1.4140
-default,API,1.2500,False,2.8562
-default,API,1.2500,True,1.2958
-default,Claude.ai,1.5000,False,2.4728
-default,Claude.ai,1.5000,True,1.5040
-default,API,1.5000,False,3.2776
-default,API,1.5000,True,1.4057
-default,Claude.ai,2.0000,False,2.7574
-default,Claude.ai,2.0000,True,1.6227
-default,API,2.0000,False,3.8593
-default,API,2.0000,True,1.5567
+default,Claude.ai,1.0000,False,1.8154
+default,Claude.ai,1.0000,True,1.2189
+default,API,1.0000,False,2.1011
+default,API,1.0000,True,1.0934
+times: mean for every task,Claude.ai,1.0000,False,1.9937
+times: mean for every task,Claude.ai,1.0000,True,1.3446
+times: mean for every task,API,1.0000,False,2.1512
+times: mean for every task,API,1.0000,True,1.1248
+zero medians: no gain,Claude.ai,1.0000,False,1.8154
+zero medians: no gain,Claude.ai,1.0000,True,1.2189
+zero medians: no gain,API,1.0000,False,1.9626
+zero medians: no gain,API,1.0000,True,1.0059
+linking: exact text only,Claude.ai,1.0000,False,1.4425
+linking: exact text only,Claude.ai,1.0000,True,0.9654
+linking: exact text only,API,1.0000,False,1.6484
+linking: exact text only,API,1.0000,True,0.9231
+equal time per task (no stand-in),Claude.ai,1.0000,False,1.1775
+equal time per task (no stand-in),Claude.ai,1.0000,True,0.7804
+equal time per task (no stand-in),API,1.0000,False,1.2063
+equal time per task (no stand-in),API,1.0000,True,0.6330
+no threshold (15 or more records),Claude.ai,1.0000,False,5.0665
+no threshold (15 or more records),Claude.ai,1.0000,True,3.2085
+no threshold (15 or more records),API,1.0000,False,5.4589
+no threshold (15 or more records),API,1.0000,True,2.8940
+annual rate: divided by ten,Claude.ai,1.0000,False,1.9711
+annual rate: divided by ten,Claude.ai,1.0000,True,1.2880
+annual rate: divided by ten,API,1.0000,False,2.3113
+annual rate: divided by ten,API,1.0000,True,1.1488
+default,Claude.ai,0.5000,False,0.9680
+default,Claude.ai,0.5000,True,0.7856
+default,API,0.5000,False,0.8678
+default,API,0.5000,True,0.6515
+default,Claude.ai,0.7500,False,1.4656
+default,Claude.ai,0.7500,True,1.0509
+default,API,0.7500,False,1.5240
+default,API,0.7500,True,0.9094
+default,Claude.ai,1.2500,False,2.0591
+default,Claude.ai,1.2500,True,1.3314
+default,API,1.2500,False,2.5443
+default,API,1.2500,True,1.2259
+default,Claude.ai,1.5000,False,2.2343
+default,Claude.ai,1.5000,True,1.4109
+default,API,1.5000,False,2.8755
+default,API,1.5000,True,1.3239
+default,Claude.ai,2.0000,False,2.4652
+default,Claude.ai,2.0000,True,1.5151
+default,API,2.0000,False,3.3176
+default,API,2.0000,True,1.4574

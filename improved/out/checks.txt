@@ -1,4 +1,6 @@
-CHECKS OF THE REBUILT CHAIN AGAINST THE REPORT, 2026-12-21, second check 2026-12-21
+CHECKS OF THE REBUILT CHAIN AGAINST THE REPORT, 2026-12-21, second check 2026-12-21, corrected 2026-12-23
+Correction of 2026-12-23: the first version divided the ten-year gain by ten. The evidence says the authors compound (check 9b), so parts B, C and D
+and the diagnostics were computed again. Main output before: 1.288 and 1.149. Now: 1.219 and 1.093. The verdict and the level (5) are the same.
 Pages are PDF pages of the report's PDF edition (55 pages). Ours: out/descriptive.txt, out/results.csv, out/second.txt,
 out/figure_checks.txt, out/other_choices.txt. Figure points: read from the vector drawings of the PDF, out/figure_points.csv.
 
@@ -19,37 +21,43 @@ A. Reading of the published files (none uses the productivity number)
 7b all points of the success panels       Figures 4.1 and 4.3, both platforms: 80 of 80 within 0.4 of a point     passed
 7c task coverage, 974 occupations         Figure 4.4 (p. 44): all within 0.0001 of a point, O*NET 20.1            passed
 
-B. Baseline, no success adjustment (tests the stand-in time shares)
-8  Claude.ai                              1.971 vs 1.8 (p. 48)   +9.5 percent                                     failed
-9  API                                    2.311 vs 1.8 (p. 48)   +28.4 percent                                    failed
+B. Baseline, no success adjustment (tests the stand-in time shares and the annual rule)
+8  Claude.ai                              1.815 vs 1.8 (p. 48)   +0.9 percent                                     passed
+9  API                                    2.101 vs 1.8 (p. 48)   +16.7 percent                                    failed
+9a Claude.ai, no threshold                5.07 vs "roughly 5" (p. 53, note 6); divided by ten it would be 6.39     passed
+9b annual rule, on the authors' values    earlier note, Figure 7 (its p. 15): a gain of 0.196 and 1.80 percent a year
+                                          compounded 1.80 for a gain of 0.1955 to 0.1959; divided by ten 1.96      compounding fits
 
 C. MAIN OUTPUT, percentage points a year (rule: both within 4 percent or rounding to the printed digit)
-10 Claude.ai, success adjusted            1.288 vs 1.2 (p. 48)   +7.3 percent                                     failed
-11 API, success adjusted                  1.149 vs 1.0 (p. 48)   +14.9 percent                                    failed
-   VERDICT: the chain runs and misses. Direction the same (both fall).
+10 Claude.ai, success adjusted            1.219 vs 1.2 (p. 48)   +1.6 percent                                     passed
+11 API, success adjusted                  1.093 vs 1.0 (p. 48)   +9.3 percent                                     failed
+   VERDICT: the chain runs and misses, because both numbers must hold. Direction the same (both fall).
 
 D. Task substitution
-12 sigma 0.5, adjusted, Claude.ai         0.81 vs 0.8 (p. 50)                                                     passed
-13 sigma 0.5, adjusted, API               0.67 vs 0.6 (p. 50)                                                     failed
-14 sigma 0.5, not adjusted                1.01 and 0.90 vs the range 0.7 to 0.9 (p. 50)                           failed
-15 sigma 1.5, not adjusted                2.47 and 3.28 vs the range 2.2 to 2.6 (pp. 50, 51)                      failed
+12 sigma 0.5, adjusted, Claude.ai         0.79 vs 0.8 (p. 50)                                                     passed
+13 sigma 0.5, adjusted, API               0.65 vs 0.6 (p. 50)                                                     failed
+14 sigma 0.5, not adjusted                0.97 and 0.87 vs the range 0.7 to 0.9 (p. 50)                           failed (Claude.ai outside)
+15 sigma 1.5, not adjusted                2.23 and 2.88 vs the range 2.2 to 2.6 (pp. 50, 51)                      failed (API outside)
 
 E. Code
-16 made-up tables with answers worked by hand (test/RESULT.txt), 10 of 10                                         passed
+16 made-up tables with answers worked by hand (test/RESULT.txt), 13 of 13                                         passed
 17 second implementation sharing no code: the four numbers of B and C equal to 4 decimals                         passed
 18 wage bill, sum over detailed occupations 10.473 vs 10.472 trillion dollars (OEWS all-occupations row)          passed
 
 DIAGNOSTICS (not used to change any default)
 - The curves of Figure 4.6 (p. 50) give the report's numbers with more digits: 1.21 and 0.97 after success, 1.79 and 1.84 before. Against
-  them the gaps are 6.6 and 18.2 percent after success, 10.1 and 25.9 percent before.
-- Relative fall from the success adjustment: Claude.ai 35 percent (report 33, from 1.8 and 1.2); API 50 percent (report 44, from 1.8 and 1.0).
-- One choice changed at a time, success adjusted, Claude.ai then API (targets 1.2 and 1.0): means instead of medians 1.43, 1.18; no gain for
-  tasks with a zero median 1.29, 1.05; exact-text links only 1.01, 0.96; equal time per task instead of the stand-in 0.81, 0.65; the
-  others are in out/other_choices.txt. None gives both numbers within 4 percent.
-- No threshold: 6.4 (Claude.ai) against the report's "roughly 5" (note 6, p. 52), not adjusted.
+  them the gaps are 0.9 and 12.5 percent after success, 1.4 and 14.4 percent before.
+- Relative fall from the success adjustment: Claude.ai 33 percent (report 33, from 1.8 and 1.2); API 48 percent (report 44, from 1.8 and 1.0).
+- One choice changed at a time, success adjusted, Claude.ai then API (targets 1.2 and 1.0): means instead of medians 1.35, 1.12; no gain for
+  tasks with a zero median 1.22, 1.01; exact-text links only 0.97, 0.92; equal time per task instead of the stand-in 0.78, 0.63; division
+  by ten 1.29, 1.15; the others are in out/other_choices.txt.
+- No gain for tasks with a zero median gives both main numbers within 4 percent. It is not the default and is not counted as a match: it would
+  now be chosen knowing the outcome. The API baseline would still miss (1.96 against 1.8).
 - The stand-in time shares give a mean effective coverage of 13.28 percent of working time over occupations, against 13.26 in Figure 4.4,
   which rests on the authors' own shares and also uses task frequency. Of the eight occupations the
   figure names, the largest difference is 12 points (Radiologists, 46 vs 35).
-- Ours over the plotted value is nearly the same at every elasticity: 1.07 (Claude.ai) and 1.18 (API) after success, 1.10 to 1.11 and 1.22 to
-  1.27 before. So the CES step is not the source. If used tasks simply had too much time, the ratio would fall as the elasticity
-  rises (1.15 to 1.08); it does not. That fits a difference in how much each occupation counts. It is an indication, not a proof.
+- Ours over the plotted value of Figure 4.6 falls as the elasticity rises from 0.5 to 2: 1.04 to 1.00 (Claude.ai) and 1.15 to 1.10 (API) after
+  success, 1.05 to 0.99 and 1.18 to 1.09 before. Divided by ten it is flatter: 1.07 to 1.07 and 1.18 to 1.18 after, 1.10 to 1.11 and 1.22 to
+  1.27 before. That points towards division. It is not decisive, because the stand-in inputs move the ratio as much: with exact-text links
+  only it rises under both rules (out/figure_checks.txt, part C2).
+- Withdrawn on 2026-12-23: the statement that the constant ratio shows a difference in how much each occupation counts. It rested on division by ten.

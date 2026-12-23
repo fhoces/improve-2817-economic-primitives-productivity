@@ -27,12 +27,21 @@ B. Figure 4.4, Claude.ai, tasks with 15 or more records
     Database Architects                report  61.1   stand-in  58.2
     Psychology Teachers                report  69.4   stand-in  68.3
 C. Figure 4.6: ours over the plotted value
-  4.6 not adjusted      Claude.ai 0.5: 1.011/0.921=1.10  0.75: 1.566/1.426=1.10  1: 1.971/1.791=1.10  1.25: 2.261/2.048=1.10  1.5: 2.473/2.234=1.11  2: 2.757/2.481=1.11
-  4.6 not adjusted      API       0.5: 0.902/0.738=1.22  0.75: 1.633/1.310=1.25  1: 2.311/1.836=1.26  1.25: 2.856/2.258=1.27  1.5: 3.278/2.584=1.27  2: 3.859/3.034=1.27
-  4.6 success adjusted  Claude.ai 0.5: 0.814/0.759=1.07  0.75: 1.102/1.032=1.07  1: 1.288/1.209=1.07  1.25: 1.414/1.327=1.07  1.5: 1.504/1.411=1.07  2: 1.623/1.522=1.07
-  4.6 success adjusted  API       0.5: 0.671/0.567=1.18  0.75: 0.948/0.802=1.18  1: 1.149/0.972=1.18  1.25: 1.296/1.097=1.18  1.5: 1.406/1.190=1.18  2: 1.557/1.319=1.18
+  4.6 not adjusted      Claude.ai 0.5: 0.968/0.921=1.05  0.75: 1.466/1.426=1.03  1: 1.815/1.791=1.01  1.25: 2.059/2.048=1.01  1.5: 2.234/2.234=1.00  2: 2.465/2.481=0.99
+  4.6 not adjusted      API       0.5: 0.868/0.738=1.18  0.75: 1.524/1.310=1.16  1: 2.101/1.836=1.14  1.25: 2.544/2.258=1.13  1.5: 2.876/2.584=1.11  2: 3.318/3.034=1.09
+  4.6 success adjusted  Claude.ai 0.5: 0.786/0.759=1.04  0.75: 1.051/1.032=1.02  1: 1.219/1.209=1.01  1.25: 1.331/1.327=1.00  1.5: 1.411/1.411=1.00  2: 1.515/1.522=1.00
+  4.6 success adjusted  API       0.5: 0.651/0.567=1.15  0.75: 0.909/0.802=1.13  1: 1.093/0.972=1.12  1.25: 1.226/1.097=1.12  1.5: 1.324/1.190=1.11  2: 1.457/1.319=1.10
+C2. The same ratio under the two annual rules, at an elasticity of 0.5 and of 2, with this code's links and with exact-text links only
+  all four linking rules 4.6 not adjusted      Claude.ai compound: 1.05 to 0.99 (-5.5 percent)   divide: 1.10 to 1.11 (+1.2 percent)
+  all four linking rules 4.6 not adjusted      API       compound: 1.18 to 1.09 (-7.0 percent)   divide: 1.22 to 1.27 (+4.0 percent)
+  all four linking rules 4.6 success adjusted  Claude.ai compound: 1.04 to 1.00 (-3.9 percent)   divide: 1.07 to 1.07 (-0.6 percent)
+  all four linking rules 4.6 success adjusted  API       compound: 1.15 to 1.10 (-3.9 percent)   divide: 1.18 to 1.18 (-0.3 percent)
+  exact text only        4.6 not adjusted      Claude.ai compound: 0.77 to 0.84 (+10.2 percent)   divide: 0.79 to 0.93 (+17.4 percent)
+  exact text only        4.6 not adjusted      API       compound: 0.90 to 0.91 (+0.8 percent)   divide: 0.93 to 1.03 (+10.9 percent)
+  exact text only        4.6 success adjusted  Claude.ai compound: 0.77 to 0.82 (+7.4 percent)   divide: 0.79 to 0.87 (+10.7 percent)
+  exact text only        4.6 success adjusted  API       compound: 0.93 to 0.96 (+3.1 percent)   divide: 0.95 to 1.01 (+6.6 percent)
 D. What the ratio of part C would look like, by elasticity, if used tasks had 10 percent too much time (the rest of the occupation takes it)
-  not adjusted      Claude.ai 0.5: 1.15  0.75: 1.13  1: 1.11  1.25: 1.10  1.5: 1.09  2: 1.09
-  success adjusted  Claude.ai 0.5: 1.14  0.75: 1.12  1: 1.11  1.25: 1.10  1.5: 1.10  2: 1.09
-  not adjusted      API       0.5: 1.14  0.75: 1.13  1: 1.11  1.25: 1.10  1.5: 1.09  2: 1.08
-  success adjusted  API       0.5: 1.13  0.75: 1.12  1: 1.11  1.25: 1.11  1.5: 1.10  2: 1.10
+  not adjusted      Claude.ai 0.5: 1.15  0.75: 1.12  1: 1.10  1.25: 1.09  1.5: 1.09  2: 1.08
+  success adjusted  Claude.ai 0.5: 1.14  0.75: 1.12  1: 1.11  1.25: 1.10  1.5: 1.09  2: 1.09
+  not adjusted      API       0.5: 1.14  0.75: 1.12  1: 1.10  1.25: 1.09  1.5: 1.08  2: 1.07
+  success adjusted  API       0.5: 1.12  0.75: 1.11  1: 1.11  1.25: 1.10  1.5: 1.10  2: 1.09

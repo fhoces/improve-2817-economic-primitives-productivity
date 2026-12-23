@@ -1,2 +1,2 @@
-Claude.ai: baseline 1.9711, success adjusted 1.2880
-API: baseline 2.3113, success adjusted 1.1488
+Claude.ai: baseline 1.8154, success adjusted 1.2189
+API: baseline 2.1011, success adjusted 1.0934

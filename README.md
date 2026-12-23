@@ -7,7 +7,9 @@ Anthropic, 15 January 2026, chapter 4.
 This repository holds one improvement made by the census of quantitative analyses of AI and the US economy: Python code, written
 from the report by the census project, that computes the implied gain in US labor productivity (1.2 percentage points a year on
 Claude.ai usage, 1.0 on API traffic) from the per-task files the authors published. One input is a stand-in, because the
-authors did not publish their time shares. The chain runs and its numbers differ from the printed ones. Everything is in
+authors did not publish their time shares. The chain runs. It gives 1.22 on Claude.ai, which matches, and 1.09 on the API, which does not.
+It was corrected on 23 December 2026: the ten-year gain is now compounded into a yearly rate, not divided by ten (before: 1.29 and
+1.15). See "Correction" in the report. Everything is in
 `improved/`. It holds none of the authors' materials, no input data and no points read from the report's figures.
 
 ## Where to get the original materials

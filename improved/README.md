@@ -3,13 +3,16 @@
 Code written for a census of analyses of AI and the US economy. It rebuilds one result of "Anthropic Economic Index
 report: Economic primitives" (Appel and others, 15 January 2026, chapter 4): the implied gain in US labor productivity
 falls from 1.8 to 1.2 percentage points a year on Claude.ai usage, and to 1.0 on API traffic, once task success is
-included. It is not the authors' code, and one input is a stand-in. The result does not match: see
-[../IMPROVEMENT-REPORT.md](../IMPROVEMENT-REPORT.md).
+included. It is not the authors' code, and one input is a stand-in. It gives 1.22 and 1.09: the first
+matches, the second does not. See [../IMPROVEMENT-REPORT.md](../IMPROVEMENT-REPORT.md).
+
+Corrected on 23 December 2026. The first version divided the ten-year gain by ten and gave 1.29 and 1.15. The default now
+compounds: `(1 + gain)^(1/10) - 1`. The evidence is in the report, under "Correction".
 
 ## Scripts
 - `code/00_fetch.py` downloads five public files at one fixed revision and checks their sha256.
 - `code/usage.py` reads a usage file into one row per O*NET task. `code/link.py` links those tasks to the time shares.
-- `code/chain.py` computes the gain: task gain, occupation gain, wage-bill weights, sum, success adjustment, CES version.
+- `code/chain.py` computes the gain: task gain, occupation gain, wage-bill weights, sum, yearly rate, success adjustment, CES version.
 - `code/run.py` runs the default, the variants and the substitution values. It writes `out/results.csv`.
 - `code/02_link_check.py` counts the linked tasks. `code/03_descriptive_checks.py` compares the usage files with
   numbers printed in the report.
@@ -66,5 +69,6 @@ From this folder:
 
 ## Switches (arguments of `chain.run`)
 `min_records` (200), `stat` (median or mean), `zero` (mean or none, for tasks whose median time with AI is zero),
-`rules` (1 to 4, how far to link), `success`, `sigma`, `time_weights` (False gives equal time per task).
+`rules` (1 to 4, how far to link), `success`, `sigma`, `time_weights` (False gives equal time per task),
+`annual` (compound, or divide for the ten-year gain divided by ten, the default until 23 December 2026).
 Every choice the report leaves open is in `out/choices.tsv`. Every comparison is in `out/checks.txt`.

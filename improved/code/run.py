@@ -14,7 +14,8 @@ tables = {n: task_table(load(R / f)) for n, f in FILES.items()}
 
 VARIANTS = {"default": {}, "times: mean for every task": dict(stat="mean"), "zero medians: no gain": dict(zero="none"),
             "linking: exact text only": dict(rules=1), "equal time per task (no stand-in)": dict(time_weights=False),
-            "no threshold (15 or more records)": dict(min_records=0)}
+            "no threshold (15 or more records)": dict(min_records=0),
+            "annual rate: divided by ten": dict(annual="divide")}
 rows = []
 for v, kw in VARIANTS.items():
     for n, t in tables.items():
@@ -31,4 +32,4 @@ print(w.round(3).to_string())
 _, c = chain.run(tables["Claude.ai"], shares, statements, matches, oews)
 names = shares.drop_duplicates("onetsoc_code").set_index("onetsoc_code").occupation_title
 top = (100 * c / c.sum()).groupby(c.index.str[:7]).sum().nlargest(8)
-print("Share of the Claude.ai gain (percent):", {names.get(k + ".00", k): round(x, 1) for k, x in top.items()})
+print("Share of the Claude.ai ten-year gain (percent):", {names.get(k + ".00", k): round(x, 1) for k, x in top.items()})
