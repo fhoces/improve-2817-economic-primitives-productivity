@@ -5,8 +5,8 @@
 | Study | Anthropic Economic Index report: Economic primitives |
 | Authors | Ruth Appel, Maxim Massenkoff, Peter McCrory, Miles McCain, Ryan Heller, Tyler Neylon and Alex Tamkin (Anthropic), 2026 |
 | Version used | The report of 15 January 2026, https://www.anthropic.com/research/anthropic-economic-index-january-2026-report. Pages below are those of its PDF edition |
-| Census score before | 4 of 7: aggregated data files published, no code that makes the report's results |
-| Census score after | 5 of 7: the chain runs to the main result and misses it; marks "our code", "stand-in data" |
+| Census score before | 3 of 6: aggregated data files published, no code that makes the report's results |
+| Census score after | 4 of 6: the chain runs to the main result and misses it; marks "our code", "stand-in data" |
 | Date | 21 December 2026, second check the same night. Corrected on 23 December 2026: see "Correction" below |
 | Done by | Claude Opus 5.6 (searches, plan, code, checks and report), under the census project's improvement protocol. The second check was done by another run of the same model, and so was the correction |
 | Cost | 5.63 dollars at API list prices: 2.52 for the searches, plan, code and checks of 21 December and 3.11 for the second check the same night |
@@ -16,7 +16,7 @@ The authors published per-task summaries of the conversations behind the report,
 working time each task takes. This work adds code from those files to the main result. In place of the missing time
 shares it uses those of another study, on robots, which the same publisher released eight months later. The chain runs
 and matches one of the two main numbers: 1.22 percentage points a year for Claude.ai against the printed 1.2, but 1.09 for
-API traffic against 1.0. Both must match, so this is level 5 of 7.
+API traffic against 1.0. Both must match, so this is level 4 of 6.
 
 ## Correction (23 December 2026)
 **What was wrong.** The first version turned the ten-year gain into a yearly rate by dividing it by ten. The evidence says
@@ -49,7 +49,7 @@ The gap was known when this was corrected, and the correction makes it smaller. 
 on the smaller gap. The first version also listed a choice called "ten years compounded". It used another formula, exp(gain / 10) - 1, which gives
 1.98 for the 0.196 of Figure 7. It is now named by its formula. A test fails if the default goes back to division.
 
-**What did not change.** The level stays 5 of 7, because the API number still misses. No other default was changed.
+**What did not change.** The level stays 4 of 6, because the API number still misses. No other default was changed.
 
 ## 2. What the authors published
 The report, an online appendix with the prompts, a documentation file, and two data files with counts, times and success
