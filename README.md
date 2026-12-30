@@ -4,6 +4,8 @@ Anthropic, 15 January 2026, chapter 4.
 
 **What was improved, and how it was checked: see the report, [IMPROVEMENT-REPORT.md](IMPROVEMENT-REPORT.md).**
 
+**Level since 29 December 2026: 5 of 6.** The census project's match rule changed that day to within 10 percent of the printed number, with no rounding condition; see the note of that date at the end of the report. 29 December 2026: level 4 to 5, match rule changed to within 10 percent of the printed number (was 4 percent and rounding).
+
 This repository holds one improvement made by the census of quantitative analyses of AI and the US economy: Python code, written
 from the report by the census project, that computes the implied gain in US labor productivity (1.2 percentage points a year on
 Claude.ai usage, 1.0 on API traffic) from the per-task files the authors published. One input is a stand-in, because the

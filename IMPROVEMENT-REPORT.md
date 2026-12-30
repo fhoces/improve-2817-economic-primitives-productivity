@@ -6,7 +6,7 @@
 | Authors | Ruth Appel, Maxim Massenkoff, Peter McCrory, Miles McCain, Ryan Heller, Tyler Neylon and Alex Tamkin (Anthropic), 2026 |
 | Version used | The report of 15 January 2026, https://www.anthropic.com/research/anthropic-economic-index-january-2026-report. Pages below are those of its PDF edition |
 | Census score before | 3 of 6: aggregated data files published, no code that makes the report's results |
-| Census score after | 4 of 6: the chain runs to the main result and misses it; marks "our code", "stand-in data" |
+| Census score after | 5 of 6 since 29 December 2026 (matches, from processed data or inputs as printed), under the match rule of that date: within 10 percent of the printed number (note of 29 December 2026 below). Before: 4 of 6: the chain runs to the main result and misses it; marks "our code", "stand-in data" |
 | Date | 21 December 2026, second check the same night. Corrected on 23 December 2026: see "Correction" below |
 | Done by | Claude Opus 5.6 (searches, plan, code, checks and report), under the census project's improvement protocol. The second check was done by another run of the same model, and so was the correction |
 | Cost | 5.63 dollars at API list prices: 2.52 for the searches, plan, code and checks of 21 December and 3.11 for the second check the same night |
@@ -194,3 +194,9 @@ The fifth command needs the report PDF and PyMuPDF. The sixth needs its output. 
   `link_check.txt`, `figure_checks.txt`, `other_choices.txt`. `figure_points.csv` (points read from the report's figures) is
   not kept here: `code/05_read_figures.py` makes it.
 - `README.md`: what each script does, the input layout and the switches.
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. This report was written under the earlier rule (within 4 percent, and in some cases rounding to the printed digits). Nothing in the code or the outputs changed. 1.22 against 1.2 and 1.09 against 1.0 (9 percent above) are both within 10 percent: a match, on time shares of a later release of the same publisher that stand in for the unpublished ones.
+
+29 December 2026: level 4 to 5, match rule changed to within 10 percent of the printed number (was 4 percent and rounding).
